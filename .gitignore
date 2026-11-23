@@ -4,3 +4,4 @@
 *.wdb
 .Xil/
 vivado*.backup.*
+*.zip
