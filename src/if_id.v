@@ -1,3 +1,6 @@
+// Purpose: IF/ID pipeline register buffering fetch-stage instruction and incremented PC.
+// Inputs:  clk, reset, PCPlus4F[31:0], InstrF[31:0]
+// Outputs: InstrD[31:0], PCPlus4D[31:0]
 `timescale 1ns/1ps 
 `default_nettype none 
 
@@ -23,4 +26,4 @@ always @(posedge clk or posedge reset) begin
 end
 
 endmodule
-`default_nettype wire 
+`default_nettype wire

@@ -1,3 +1,6 @@
+// Purpose: EX/MEM pipeline register buffering execute-stage control signals and ALU results.
+// Inputs:  clk, reset, ALUOutE[31:0], WriteDataE[31:0], PCBranchE[31:0], WriteRegE[4:0], ZeroE, RegWriteE, MemtoRegE, MemWriteE, BranchE
+// Outputs: ALUOutM[31:0], WriteDataM[31:0], PCBranchM[31:0], WriteRegM[4:0], ZeroM, RegWriteM, MemtoRegM, MemWriteM, BranchM
 `timescale 1ns/1ps 
 `default_nettype none 
 
@@ -52,7 +55,3 @@ always @(posedge clk or posedge reset) begin
 end
 endmodule
 `default_nettype wire
-
-
-
-

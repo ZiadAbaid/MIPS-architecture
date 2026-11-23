@@ -1,4 +1,7 @@
-`timescale 1ps/1ps
+// Purpose: 64-word data memory with asynchronous read and posedge synchronous write.
+// Inputs:  clk, WE, WD[31:0], A[31:0]
+// Outputs: RD[31:0]
+`timescale 1ns/1ps
 `default_nettype none
 
 module dmem(
@@ -22,7 +25,5 @@ always @(posedge clk) begin
 end
 assign RD=RAM[A[7:2]] ;
 
-
 endmodule
-
-`default_nettype wire 
+`default_nettype wire

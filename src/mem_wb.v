@@ -1,3 +1,6 @@
+// Purpose: MEM/WB pipeline register buffering memory-stage control signals and read/ALU data.
+// Inputs:  clk, reset, ReadDataM[31:0], ALUOutM[31:0], WriteRegM[4:0], RegWriteM, MemtoRegM
+// Outputs: ReadDataW[31:0], ALUOutW[31:0], WriteRegW[4:0], RegWriteW, MemtoRegW
 `timescale 1ns / 1ps
 `default_nettype none 
 

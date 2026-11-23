@@ -1,3 +1,6 @@
+// Purpose: 64-word combinational instruction memory initialized from hex file.
+// Inputs:  A[31:0]
+// Outputs: RD[31:0]
 `timescale 1ns/1ps 
 `default_nettype none 
 
@@ -25,4 +28,4 @@ end
 assign RD = (A[31:8] ==24'd0)? RAM[A[7:2]] : 32'd0 ;
 
 endmodule
-`default_nettype wire 
+`default_nettype wire

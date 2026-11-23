@@ -1,0 +1,19 @@
+=== Final Register Values (program2) ===
+$t0 (r8)  = -12 (0xfffffff4)
+$t1 (r9)  = 255 (0x000000ff)
+$t2 (r10) = 61680 (0x0000f0f0)
+$t3 (r11) = 32772 (0x00008004)
+$t4 (r12) = 4095 (0x00000fff)
+$t5 (r13) = 3855 (0x00000f0f)
+$t6 (r14) = -36864 (0xffff7000)
+$t7 (r15) = -3 (0xfffffffd)
+$s0 (r16) = -36864 (0xffff7000)
+$s1 (r17) = 3855 (0x00000f0f)
+$s2 (r18) = 1 (0x00000001)
+$s3 (r19) = 7 (0x00000007)
+=== Final Data Memory Values (program2) ===
+Mem[16] (word 4) = 0xffff7000
+Mem[20] (word 5) = 0x00000f0f
+Mem[24] (word 6) = 0x00000007
+PASS tb_mips program2
+$finish called at time : 2016 ns

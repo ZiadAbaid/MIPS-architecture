@@ -1,6 +1,8 @@
+// Purpose: Decode-stage control unit combining main decoder and ALU decoder.
+// Inputs:  Op[5:0], Funct[5:0]
+// Outputs: RegWriteD, MemtoRegD, MemWriteD, BranchD, ALUControlD[3:0], ALUSrcD, RegDstD, JumpD, ZeroExtD
 `timescale 1ns/1ps 
 `default_nettype none
-
 
 module control_unit (
     input  wire [5:0] Op,
@@ -16,14 +18,24 @@ module control_unit (
     output wire       ZeroExtD
 );
     wire [2:0] ALUOp;
-  main_dec md(
-        .op(Op),
-        .RegWriteD(RegWriteD) , .MemtoRegD(MemtoRegD) , .MemWriteD(MemWriteD) , .BranchD(BranchD) , .ALUop(ALUOp) 
-        ,.ALUSrcD(ALUSrcD) , .RegDstD(RegDstD) , .jump(JumpD) , .ZeroExt(ZeroExtD)
-         ) ;
 
-alu_dec ad(
-    .ALUop(ALUOp), .funct(Funct), .ALUControl(ALUControlD)
-);
+    main_dec md (
+        .Op(Op),
+        .RegWrite(RegWriteD),
+        .MemtoReg(MemtoRegD),
+        .MemWrite(MemWriteD),
+        .Branch(BranchD),
+        .ALUOp(ALUOp),
+        .ALUSrc(ALUSrcD),
+        .RegDst(RegDstD),
+        .Jump(JumpD),
+        .ZeroExt(ZeroExtD)
+    );
+
+    alu_dec ad (
+        .ALUOp(ALUOp),
+        .Funct(Funct),
+        .ALUControl(ALUControlD)
+    );
 endmodule 
-`default_nettype wire 
+`default_nettype wire

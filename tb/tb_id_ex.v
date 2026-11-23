@@ -1,73 +1,178 @@
+// tb_id_ex: Self-checking testbench for ID/EX pipeline register.
 `timescale 1ns/1ps 
 `default_nettype none
 
 module tb_id_ex; 
-reg clk = 1'b0;
-reg reset = 1'b1;
-reg RegWriteD = 1'b0;
-reg MemtoRegD = 1'b0;
-reg MemWriteD = 1'b0;
-reg [31:0] RD1D = 32'h00000000;
-reg [31:0] RD2D = 32'h00000000;
-reg [31:0] SignImmD = 32'h00000000;
-reg [31:0] PCPlus4D = 32'h00000000;
-reg [4:0] RtD = 5'b00000;
-reg [4:0] RdD = 5'b00000;
-reg BranchD = 1'b0;
-reg [3:0] ALUControlD = 4'h0;
-reg ALUSrcD = 1'b0;
-reg RegDstD = 1'b0;
-wire RegWriteE;
-wire MemtoRegE;
-wire MemWriteE;
-wire [31:0] RD1E;
-wire [31:0] RD2E;
-wire [31:0] SignImmE;
-wire [31:0] PCPlus4E;
-wire [4:0] RtE;
-wire [4:0] RdE;
-wire BranchE;
-wire [3:0] ALUControlE;
-wire ALUSrcE;
-wire RegDstE;
+    reg clk = 1'b0;
+    reg reset = 1'b1;
+    reg RegWriteD = 1'b0;
+    reg MemtoRegD = 1'b0;
+    reg MemWriteD = 1'b0;
+    reg [31:0] RD1D = 32'h00000000;
+    reg [31:0] RD2D = 32'h00000000;
+    reg [31:0] SignImmD = 32'h00000000;
+    reg [31:0] PCPlus4D = 32'h00000000;
+    reg [4:0] RtD = 5'b00000;
+    reg [4:0] RdD = 5'b00000;
+    reg BranchD = 1'b0;
+    reg [3:0] ALUControlD = 4'h0;
+    reg ALUSrcD = 1'b0;
+    reg RegDstD = 1'b0;
 
-id_ex dut(
-    .clk(clk), .reset(reset) , .RegWriteD(RegWriteD), .MemtoRegD(MemtoRegD), .MemWriteD(MemWriteD), .RD1D(RD1D), 
-    .RD2D(RD2D), .SignImmD(SignImmD), .PCPlus4D(PCPlus4D), .RtD(RtD), .RdD(RdD), .BranchD(BranchD), 
-    .ALUControlD(ALUControlD), .ALUSrcD(ALUSrcD), .RegDstD(RegDstD),
-    
-    .RegWriteE(RegWriteE), .MemtoRegE(MemtoRegE), .MemWriteE(MemWriteE), .RD1E(RD1E), .RD2E(RD2E), .SignImmE(SignImmE),
-     .PCPlus4E(PCPlus4E), .RtE(RtE), .RdE(RdE), .BranchE(BranchE), .ALUControlE(ALUControlE), .ALUSrcE(ALUSrcE), .RegDstE(RegDstE)
-);
+    wire RegWriteE;
+    wire MemtoRegE;
+    wire MemWriteE;
+    wire [31:0] RD1E;
+    wire [31:0] RD2E;
+    wire [31:0] SignImmE;
+    wire [31:0] PCPlus4E;
+    wire [4:0] RtE;
+    wire [4:0] RdE;
+    wire BranchE;
+    wire [3:0] ALUControlE;
+    wire ALUSrcE;
+    wire RegDstE;
 
-always #5 clk =~clk; 
+    integer errors = 0;
+    reg sim_done = 1'b0;
 
-initial begin
-    #6;
-    reset = 1'b0; 
-    RegWriteD = 1'b1; 
-    MemtoRegD = 1'b1; 
-    MemWriteD = 1'b1; 
-    RD1D = 32'h11111111; 
-    RD2D = 32'h22222222; 
-    SignImmD = 32'h33333333; 
-    PCPlus4D = 32'h44444444; 
-    RtD = 5'b10101; 
-    RdD = 5'b01010; 
-    BranchD = 1'b1; 
-    ALUControlD = 4'hF; 
-    ALUSrcD = 1'b1; 
-    RegDstD = 1'b1;
-    
-    @(posedge clk);
-     #1;
-    $display("RegWriteE=%b",RegWriteE , "MemtoRegE=%b" , MemtoRegE, "MemWriteE=%b", MemWriteE, "RD1E=%h",
-     RD1E, "RD2E=%h", RD2E, "SignImmE=%h", SignImmE, "PCPlus4E=%h", PCPlus4E,
-      "RtE=%b", RtE, "RdE=%b", RdE, "BranchE=%b", BranchE, "ALUControlE=%h", ALUControlE, "ALUSrcE=%b", ALUSrcE,
-       "RegDstE=%b", RegDstE) ; 
+    id_ex dut (
+        .clk(clk),
+        .reset(reset),
+        .RegWriteD(RegWriteD),
+        .MemtoRegD(MemtoRegD),
+        .MemWriteD(MemWriteD),
+        .RD1D(RD1D),
+        .RD2D(RD2D),
+        .SignImmD(SignImmD),
+        .PCPlus4D(PCPlus4D),
+        .RtD(RtD),
+        .RdD(RdD),
+        .BranchD(BranchD),
+        .ALUControlD(ALUControlD),
+        .ALUSrcD(ALUSrcD),
+        .RegDstD(RegDstD),
+        .RegWriteE(RegWriteE),
+        .MemtoRegE(MemtoRegE),
+        .MemWriteE(MemWriteE),
+        .RD1E(RD1E),
+        .RD2E(RD2E),
+        .SignImmE(SignImmE),
+        .PCPlus4E(PCPlus4E),
+        .RtE(RtE),
+        .RdE(RdE),
+        .BranchE(BranchE),
+        .ALUControlE(ALUControlE),
+        .ALUSrcE(ALUSrcE),
+        .RegDstE(RegDstE)
+    );
 
-    $finish ;
-end
+    always begin
+        if (sim_done)
+            wait (!sim_done);
+        else
+            #5 clk = ~clk;
+    end
 
+    task check_cleared;
+        input [127:0] tag;
+        begin
+            if (RegWriteE !== 1'b0 || MemtoRegE !== 1'b0 || MemWriteE !== 1'b0 ||
+                RD1E !== 32'd0 || RD2E !== 32'd0 || SignImmE !== 32'd0 || PCPlus4E !== 32'd0 ||
+                RtE !== 5'd0 || RdE !== 5'd0 || BranchE !== 1'b0 ||
+                ALUControlE !== 4'd0 || ALUSrcE !== 1'b0 || RegDstE !== 1'b0) begin
+                $display("FAIL: Outputs not cleared (%s)", tag);
+                errors = errors + 1;
+            end
+        end
+    endtask
+
+    initial begin
+        // 1. Initial reset check: all 13 outputs should be 0
+        #2;
+        check_cleared("initial reset");
+
+        // 2. Release reset; pass data fields + ALUControlD = 4'b1010
+        reset = 1'b0;
+        RD1D = 32'h11111111;
+        RD2D = 32'h22222222;
+        SignImmD = 32'h33333333;
+        PCPlus4D = 32'h44444444;
+        RtD = 5'd12;
+        RdD = 5'd13;
+        ALUControlD = 4'b1010;
+
+        @(posedge clk);
+        #1;
+        if (RD1E !== 32'h11111111 || RD2E !== 32'h22222222 || SignImmE !== 32'h33333333 ||
+            PCPlus4E !== 32'h44444444 || RtE !== 5'd12 || RdE !== 5'd13 || ALUControlE !== 4'b1010) begin
+            $display("FAIL: Data fields or ALUControlD=4'b1010 did not pass through on posedge");
+            errors = errors + 1;
+        end
+
+        // 3. Test each 1-bit control signal one at a time while others are 0
+        // RegWrite only
+        RegWriteD = 1'b1; MemtoRegD = 1'b0; MemWriteD = 1'b0; BranchD = 1'b0; ALUSrcD = 1'b0; RegDstD = 1'b0;
+        @(posedge clk); #1;
+        if (RegWriteE !== 1'b1 || MemtoRegE !== 1'b0 || MemWriteE !== 1'b0 || BranchE !== 1'b0 || ALUSrcE !== 1'b0 || RegDstE !== 1'b0) begin
+            $display("FAIL: RegWrite isolated test failed");
+            errors = errors + 1;
+        end
+
+        // MemtoReg only
+        RegWriteD = 1'b0; MemtoRegD = 1'b1; MemWriteD = 1'b0; BranchD = 1'b0; ALUSrcD = 1'b0; RegDstD = 1'b0;
+        @(posedge clk); #1;
+        if (RegWriteE !== 1'b0 || MemtoRegE !== 1'b1 || MemWriteE !== 1'b0 || BranchE !== 1'b0 || ALUSrcE !== 1'b0 || RegDstE !== 1'b0) begin
+            $display("FAIL: MemtoReg isolated test failed");
+            errors = errors + 1;
+        end
+
+        // MemWrite only
+        RegWriteD = 1'b0; MemtoRegD = 1'b0; MemWriteD = 1'b1; BranchD = 1'b0; ALUSrcD = 1'b0; RegDstD = 1'b0;
+        @(posedge clk); #1;
+        if (RegWriteE !== 1'b0 || MemtoRegE !== 1'b0 || MemWriteE !== 1'b1 || BranchE !== 1'b0 || ALUSrcE !== 1'b0 || RegDstE !== 1'b0) begin
+            $display("FAIL: MemWrite isolated test failed");
+            errors = errors + 1;
+        end
+
+        // Branch only
+        RegWriteD = 1'b0; MemtoRegD = 1'b0; MemWriteD = 1'b0; BranchD = 1'b1; ALUSrcD = 1'b0; RegDstD = 1'b0;
+        @(posedge clk); #1;
+        if (RegWriteE !== 1'b0 || MemtoRegE !== 1'b0 || MemWriteE !== 1'b0 || BranchE !== 1'b1 || ALUSrcE !== 1'b0 || RegDstE !== 1'b0) begin
+            $display("FAIL: Branch isolated test failed");
+            errors = errors + 1;
+        end
+
+        // ALUSrc only
+        RegWriteD = 1'b0; MemtoRegD = 1'b0; MemWriteD = 1'b0; BranchD = 1'b0; ALUSrcD = 1'b1; RegDstD = 1'b0;
+        @(posedge clk); #1;
+        if (RegWriteE !== 1'b0 || MemtoRegE !== 1'b0 || MemWriteE !== 1'b0 || BranchE !== 1'b0 || ALUSrcE !== 1'b1 || RegDstE !== 1'b0) begin
+            $display("FAIL: ALUSrc isolated test failed");
+            errors = errors + 1;
+        end
+
+        // RegDst only
+        RegWriteD = 1'b0; MemtoRegD = 1'b0; MemWriteD = 1'b0; BranchD = 1'b0; ALUSrcD = 1'b0; RegDstD = 1'b1;
+        @(posedge clk); #1;
+        if (RegWriteE !== 1'b0 || MemtoRegE !== 1'b0 || MemWriteE !== 1'b0 || BranchE !== 1'b0 || ALUSrcE !== 1'b0 || RegDstE !== 1'b1) begin
+            $display("FAIL: RegDst isolated test failed");
+            errors = errors + 1;
+        end
+
+        // 4. Mid-run async reset clears all 13 outputs immediately
+        #2;
+        reset = 1'b1;
+        #1;
+        check_cleared("mid-run async reset");
+
+        if (errors == 0)
+            $display("PASS tb_id_ex");
+        else
+            $display("FAIL tb_id_ex: %0d errors", errors);
+
+        #10;
+        sim_done = 1'b1;
+        $finish;
+    end
 endmodule
 `default_nettype wire

@@ -1,3 +1,6 @@
+// Purpose: ID/EX pipeline register buffering decode-stage control signals and operands.
+// Inputs:  clk, reset, RegWriteD, MemtoRegD, MemWriteD, RD1D[31:0], RD2D[31:0], SignImmD[31:0], PCPlus4D[31:0], RtD[4:0], RdD[4:0], BranchD, ALUControlD[3:0], ALUSrcD, RegDstD
+// Outputs: RegWriteE, MemtoRegE, MemWriteE, RD1E[31:0], RD2E[31:0], SignImmE[31:0], PCPlus4E[31:0], RtE[4:0], RdE[4:0], BranchE, ALUControlE[3:0], ALUSrcE, RegDstE
 `timescale 1ns/1ps 
 `default_nettype none 
 
@@ -69,4 +72,4 @@ end
 end
 
 endmodule
-`default_nettype wire 
+`default_nettype wire
