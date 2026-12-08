@@ -4,7 +4,9 @@
 `timescale 1ns/1ps
 `default_nettype none
 
-module dmem(
+module dmem #(
+    parameter MEMFILE = ""
+)(
     input wire clk, 
     input wire WE,
     input wire[31:0] WD, 
@@ -18,6 +20,8 @@ integer i;
 initial begin 
    for(i=0;i<64;i=i+1) 
     RAM[i]=32'd0 ; 
+   if (MEMFILE != "")
+    $readmemh(MEMFILE, RAM);
 end
 
 always @(posedge clk) begin 

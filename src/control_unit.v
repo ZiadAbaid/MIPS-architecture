@@ -1,6 +1,6 @@
 // Purpose: Decode-stage control unit combining main decoder and ALU decoder.
 // Inputs:  Op[5:0], Funct[5:0]
-// Outputs: RegWriteD, MemtoRegD, MemWriteD, BranchD, ALUControlD[3:0], ALUSrcD, RegDstD, JumpD, ZeroExtD
+// Outputs: RegWriteD, MemtoRegD, MemWriteD, BranchD, ALUControlD[3:0], ALUSrcD, RegDstD, JumpD, ZeroExtD, MACD
 `timescale 1ns/1ps 
 `default_nettype none
 
@@ -15,7 +15,8 @@ module control_unit (
     output wire       ALUSrcD,
     output wire       RegDstD,
     output wire       JumpD,
-    output wire       ZeroExtD
+    output wire       ZeroExtD,
+    output wire       MACD
 );
     wire [2:0] ALUOp;
 
@@ -29,7 +30,8 @@ module control_unit (
         .ALUSrc(ALUSrcD),
         .RegDst(RegDstD),
         .Jump(JumpD),
-        .ZeroExt(ZeroExtD)
+        .ZeroExt(ZeroExtD),
+        .MAC(MACD)
     );
 
     alu_dec ad (
