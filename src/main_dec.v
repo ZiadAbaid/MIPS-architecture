@@ -1,6 +1,6 @@
 // Purpose: Main decoder generating control signals from the 6-bit opcode.
 // Inputs:  Op[5:0]
-// Outputs: RegWrite, MemtoReg, MemWrite, Branch, ALUOp[2:0], ALUSrc, RegDst, Jump, ZeroExt
+// Outputs: RegWrite, MemtoReg, MemWrite, Branch, ALUOp[2:0], ALUSrc, RegDst, Jump, ZeroExt, MAC
 `timescale 1ns/1ps 
 `default_nettype none 
 
@@ -14,12 +14,13 @@ module main_dec(
     output reg ALUSrc,
     output reg RegDst,
     output reg Jump,
-    output reg ZeroExt 
+    output reg ZeroExt,
+    output reg MAC
 );
 
 always @(*) begin 
     RegWrite = 1'b0; MemtoReg = 1'b0; MemWrite = 1'b0;
-    Branch = 1'b0; ALUOp = 3'b000; ALUSrc = 1'b0; RegDst = 1'b0; ZeroExt = 1'b0; Jump = 1'b0;
+    Branch = 1'b0; ALUOp = 3'b000; ALUSrc = 1'b0; RegDst = 1'b0; ZeroExt = 1'b0; Jump = 1'b0; MAC = 1'b0;
     case(Op) 
         6'b000000: begin 
             RegWrite = 1'b1; 
@@ -56,9 +57,12 @@ always @(*) begin
         6'b000010: begin 
             Jump = 1'b1;
         end
+        6'b011100: begin
+            RegWrite = 1'b1; RegDst = 1'b1; MAC = 1'b1; // mac
+        end
         default: begin
             RegWrite = 1'b0; MemtoReg = 1'b0; MemWrite = 1'b0; ZeroExt = 1'b0; 
-            Branch = 1'b0; ALUOp = 3'b000; ALUSrc = 1'b0; RegDst = 1'b0; Jump = 1'b0;
+            Branch = 1'b0; ALUOp = 3'b000; ALUSrc = 1'b0; RegDst = 1'b0; Jump = 1'b0; MAC = 1'b0;
         end
     endcase 
 end
