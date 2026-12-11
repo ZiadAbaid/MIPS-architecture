@@ -1,3 +1,5 @@
+// tb_datapath: Self-checking testbench for the pipelined datapath (control inputs driven by hand).
+// Milestone 2: the stream of addi $t0,$zero,5 has no hazard, so the hazard unit must never stall or flush.
 `timescale 1ns/1ps
 `default_nettype none
 
@@ -33,6 +35,22 @@ datapath dut (
 ) ;
 
 always #5 clk=~clk;
+
+// M2: no stall, no flush and no ForwardAE while the hazard-free stream runs.
+// (ForwardBE may be 10 here: addi's rt is its destination, but ALUSrcE = 1 picks the immediate anyway.)
+always @(negedge clk) begin
+    if (reset==1'b0) begin
+        if (dut.StallF !== 1'b0 || dut.StallD!==1'b0 || dut.FlushE !== 1'b0 || dut.FlushD!== 1'b0) begin
+            $display("FAIL unexpected stall/flush StallF=%b StallD=%b FlushE=%b FlushD=%b",
+                     dut.StallF, dut.StallD, dut.FlushE, dut.FlushD);
+            errors = errors + 1;
+        end
+        if (dut.ForwardAE!==2'b00) begin
+            $display("FAIL unexpected forwarding ForwardAE=%b", dut.ForwardAE);
+            errors=errors+1;
+        end
+    end
+end
 
 initial begin
     #22;
