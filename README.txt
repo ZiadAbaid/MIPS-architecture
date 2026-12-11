@@ -62,11 +62,11 @@ Academic Institution:
 │   └── imem_test.hex            4-word test vector for tb_imem
 │
 ├── waves/
-│   ├── m2/                      20 Vivado VCD-rendered waveform PNGs (M2)
+│   ├── m2/                      20 Vivado 2025.2 GUI waveform screenshots (M2)
 │   └── m2_mips.wcfg             Vivado waveform configuration file
 │
 ├── report/
-│   ├── report.pdf               Complete Milestone 2 Technical Report (23 pages)
+│   ├── report.pdf               Complete Milestone 2 Technical Report (20 pages)
 │   ├── architecture_m2_diagram.svg  Full M2 5-stage architecture vector diagram
 │   ├── ex_stage_mac_diagram.svg     Updated EX-stage MAC + exmux diagram
 │   ├── tb_mips_hazards.txt      Verbatim console simulation log for hazards

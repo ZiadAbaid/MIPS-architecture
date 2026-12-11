@@ -656,8 +656,8 @@ html = f"""<!DOCTYPE html>
 <div class="page-break"></div>
 
 <!-- ==================== SECTION 6 ==================== -->
-<h1>6. Simulation Waveforms (Vivado 2025.2 VCD Captures)</h1>
-<p>All waveforms below were captured directly from Vivado 2025.2 <code>xsim</code> VCD traces of the verified testbenches (<code>tb_mac_unit</code>, <code>tb_hazard_unit</code>, <code>tb_id_ex</code>, and <code>tb_mips</code> running <code>hazards.hex</code> and <code>conv.hex</code>).</p>
+<h1>6. Simulation Waveforms (Vivado 2025.2 Behavioral Simulation Waveforms)</h1>
+<p>All waveforms below were captured directly from the AMD Vivado 2025.2 waveform viewer running the verified testbenches (<code>tb_mac_unit</code>, <code>tb_hazard_unit</code>, <code>tb_id_ex</code>, and <code>tb_mips</code> executing <code>hazards.hex</code> and <code>conv.hex</code>).</p>
 
 {waves_html}
 

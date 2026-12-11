@@ -10,7 +10,7 @@
 - `src/` — 20 RTL Verilog modules (`hazard_unit.v`, `mux3.v`, `mac_unit.v`, updated pipeline registers, `main_dec.v`, `control_unit.v`, `dmem.v`, `datapath.v`, `mips.v`, etc.)
 - `tb/` — 21 self-checking Verilog testbenches (including `tb_hazard_unit.v`, `tb_mac_unit.v`, `tb_mux3.v`, and `tb_mips.v` with cycle/stall/flush/CPI counters)
 - `programs/` — `hazards.asm` / `.hex`, `conv.asm` / `.hex`, `conv_data.hex`, plus Milestone 1 regression programs `program1.*` and `program2.*`
-- `waves/m2/` — 20 Vivado VCD-rendered waveform PNGs + `waves/m2_mips.wcfg`
+- `waves/m2/` — 20 Vivado 2025.2 GUI waveform screenshots + `waves/m2_mips.wcfg`
 - `report/` — `report.pdf`, vector SVG diagrams (`architecture_m2_diagram.svg`, `ex_stage_mac_diagram.svg`), and verbatim `tb_mips` logs (`tb_mips_hazards.txt`, `tb_mips_conv.txt`)
 
 ## Quick Start (Vivado CLI)
