@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_mips_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="tb_mips" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0.000 ns"></ZoomStartTime>
+      <ZoomEndTime time="550.000 ns"></ZoomEndTime>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="210"></NameColumnWidth>
+      <ValueColumnWidth column_width="110"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="24" />
+   <wvobject fp_name="/tb_mips/clk" type="logic" />
+   <wvobject fp_name="/tb_mips/reset" type="logic" />
+   <wvobject fp_name="/tb_mips/cycles" type="array" />
+   <wvobject fp_name="/tb_mips/dut/dp/PCF" type="array" />
+   <wvobject fp_name="/tb_mips/dut/dp/InstrD" type="array" />
+   <wvobject fp_name="/tb_mips/dut/dp/RegWriteD" type="logic" />
+   <wvobject fp_name="/tb_mips/dut/dp/RegWriteE" type="logic" />
+   <wvobject fp_name="/tb_mips/dut/dp/RegWriteM" type="logic" />
+   <wvobject fp_name="/tb_mips/dut/dp/RegWriteW" type="logic" />
+   <wvobject fp_name="/tb_mips/dut/dp/MemtoRegE" type="logic" />
+   <wvobject fp_name="/tb_mips/dut/dp/MemtoRegM" type="logic" />
+   <wvobject fp_name="/tb_mips/dut/dp/MemWriteM" type="logic" />
+   <wvobject fp_name="/tb_mips/dut/dp/BranchD" type="logic" />
+   <wvobject fp_name="/tb_mips/dut/dp/JumpD" type="logic" />
+   <wvobject fp_name="/tb_mips/dut/dp/PCSrcD" type="logic" />
+   <wvobject fp_name="/tb_mips/dut/dp/ForwardAE" type="array" />
+   <wvobject fp_name="/tb_mips/dut/dp/ForwardBE" type="array" />
+   <wvobject fp_name="/tb_mips/dut/dp/ForwardAD" type="logic" />
+   <wvobject fp_name="/tb_mips/dut/dp/ForwardBD" type="logic" />
+   <wvobject fp_name="/tb_mips/dut/dp/StallF" type="logic" />
+   <wvobject fp_name="/tb_mips/dut/dp/StallD" type="logic" />
+   <wvobject fp_name="/tb_mips/dut/dp/FlushD" type="logic" />
+   <wvobject fp_name="/tb_mips/dut/dp/FlushE" type="logic" />
+   <wvobject fp_name="/tb_mips/dut/dp/MACE" type="logic" />
+   <wvobject fp_name="/tb_mips/dut/dp/mac/AccE" type="logic" />
+   <wvobject fp_name="/tb_mips/dut/dp/mac/ACC" type="array" />
+   <wvobject fp_name="/tb_mips/dbg_y0" type="array" />
+   <wvobject fp_name="/tb_mips/dbg_y1" type="array" />
+   <wvobject fp_name="/tb_mips/dbg_y2" type="array" />
+   <wvobject fp_name="/tb_mips/dbg_y3" type="array" />
+   <wvobject fp_name="/tb_mips/dbg_y4" type="array" />
+</wave_config>

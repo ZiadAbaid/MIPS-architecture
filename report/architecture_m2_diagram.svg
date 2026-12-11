@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="100%" height="100%" style="background:#ffffff; font-family:'Segoe UI', Arial, sans-serif;">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrow-b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-o" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-p" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrow-r" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <!-- Title & Legend -->
+  <rect x="16" y="12" width="1248" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="34" y="38" font-size="17" font-weight="700" fill="#0f172a">MIPS32 5-Stage Pipelined Architecture — Milestone 2 (Full Hazard Handling + MAC Unit)</text>
+  <text x="34" y="56" font-size="11.5" fill="#475569">Part A: Hazard Unit, Forwarding (ID &amp; EX), Load-Use/Branch Stalls, Early Branch in ID | Part B: Parallel EX-Stage MAC Unit &amp; Result Mux</text>
+  <rect x="920" y="26" width="16" height="16" rx="3" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="942" y="39" font-size="11" font-weight="600" fill="#5b21b6">Part A Hazard/Fwd</text>
+  <rect x="1085" y="26" width="16" height="16" rx="3" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+  <text x="1107" y="39" font-size="11" font-weight="600" fill="#92400e">Part B MAC</text>
+
+  <!-- Stage Columns -->
+  <rect x="20" y="84" width="210" height="515" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+  <text x="125" y="106" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">1. FETCH (IF)</text>
+
+  <rect x="275" y="84" width="275" height="515" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+  <text x="412" y="106" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">2. DECODE &amp; BRANCH (ID)</text>
+
+  <rect x="595" y="84" width="245" height="515" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+  <text x="717" y="106" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">3. EXECUTE &amp; MAC (EX)</text>
+
+  <rect x="885" y="84" width="175" height="515" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+  <text x="972" y="106" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">4. MEMORY (MEM)</text>
+
+  <rect x="1105" y="84" width="155" height="515" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4,4"/>
+  <text x="1182" y="106" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">5. WRITEBACK (WB)</text>
+
+  <!-- Pipeline Registers -->
+  <rect x="238" y="118" width="28" height="468" rx="4" fill="#334155"/>
+  <text x="252" y="352" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" transform="rotate(-90 252 352)">IF / ID (StallD, FlushD)</text>
+
+  <rect x="558" y="118" width="28" height="468" rx="4" fill="#334155"/>
+  <text x="572" y="352" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" transform="rotate(-90 572 352)">ID / EX (FlushE, MACE)</text>
+
+  <rect x="848" y="118" width="28" height="468" rx="4" fill="#334155"/>
+  <text x="862" y="352" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" transform="rotate(-90 862 352)">EX / MEM</text>
+
+  <rect x="1068" y="118" width="28" height="468" rx="4" fill="#334155"/>
+  <text x="1082" y="352" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" transform="rotate(-90 1082 352)">MEM / WB</text>
+
+  <!-- IF Stage -->
+  <rect x="34" y="218" width="52" height="72" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="60" y="248" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="middle">PC Mux</text>
+  <text x="60" y="264" font-size="8.5" fill="#475569" text-anchor="middle">PCSrcD</text>
+  <text x="60" y="278" font-size="8.5" fill="#475569" text-anchor="middle">JumpD</text>
+
+  <rect x="102" y="226" width="42" height="58" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="123" y="251" font-size="11" font-weight="700" fill="#5b21b6" text-anchor="middle">PC</text>
+  <text x="123" y="267" font-size="8.5" fill="#5b21b6" text-anchor="middle">StallF</text>
+  <line x1="86" y1="254" x2="100" y2="254" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <rect x="110" y="142" width="58" height="42" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="139" y="167" font-size="10.5" font-weight="700" fill="#1e40af" text-anchor="middle">PC + 4</text>
+
+  <rect x="158" y="222" width="64" height="84" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="190" y="258" font-size="11" font-weight="700" fill="#1e3a8a" text-anchor="middle">IMEM</text>
+  <text x="190" y="275" font-size="8.5" fill="#475569" text-anchor="middle">64 x 32b</text>
+  <line x1="144" y1="254" x2="156" y2="254" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="222" y1="264" x2="236" y2="264" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="168" y1="163" x2="236" y2="163" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr)"/>
+
+  <!-- ID Stage -->
+  <rect x="290" y="126" width="120" height="58" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="350" y="146" font-size="10.5" font-weight="700" fill="#92400e" text-anchor="middle">control_unit</text>
+  <text x="350" y="162" font-size="8.5" fill="#78350f" text-anchor="middle">Op, Funct -> MACD</text>
+  <text x="350" y="175" font-size="8.5" fill="#78350f" text-anchor="middle">BranchD, JumpD, ...</text>
+
+  <rect x="292" y="220" width="94" height="106" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="339" y="268" font-size="11" font-weight="700" fill="#1e3a8a" text-anchor="middle">Register</text>
+  <text x="339" y="283" font-size="11" font-weight="700" fill="#1e3a8a" text-anchor="middle">File</text>
+  <text x="339" y="300" font-size="8.5" fill="#475569" text-anchor="middle">negedge write</text>
+
+  <!-- Early Branch Compare in ID -->
+  <rect x="410" y="206" width="126" height="92" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="473" y="226" font-size="10" font-weight="700" fill="#5b21b6" text-anchor="middle">Early Branch (ID)</text>
+  <text x="473" y="243" font-size="8.5" fill="#4c1d95" text-anchor="middle">fwdAD / fwdBD muxes</text>
+  <text x="473" y="258" font-size="8.5" fill="#4c1d95" text-anchor="middle">EqualD = (SrcAD==SrcBD)</text>
+  <text x="473" y="273" font-size="8.5" fill="#4c1d95" text-anchor="middle">PCSrcD = BranchD &amp; EqD</text>
+  <text x="473" y="288" font-size="8.5" font-weight="700" fill="#dc2626" text-anchor="middle">FlushD = PCSrcD | JumpD</text>
+
+  <rect x="302" y="355" width="90" height="44" rx="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+  <text x="347" y="375" font-size="10" font-weight="700" fill="#0f172a" text-anchor="middle">signext</text>
+  <text x="347" y="389" font-size="8.5" fill="#475569" text-anchor="middle">Sign / ZeroExtD</text>
+
+  <rect x="424" y="346" width="106" height="52" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="477" y="368" font-size="9.5" font-weight="700" fill="#5b21b6" text-anchor="middle">&lt;&lt;2 + PCPlus4D</text>
+  <text x="477" y="384" font-size="8.5" fill="#4c1d95" text-anchor="middle">PCBranchD</text>
+
+  <line x1="266" y1="270" x2="290" y2="270" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="386" y1="250" x2="408" y2="250" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="386" y1="290" x2="556" y2="290" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="386" y1="242" x2="556" y2="242" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="392" y1="377" x2="556" y2="377" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- EX Stage -->
+  <rect x="606" y="196" width="52" height="58" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="632" y="222" font-size="9.5" font-weight="700" fill="#5b21b6" text-anchor="middle">mux3</text>
+  <text x="632" y="236" font-size="8" fill="#4c1d95" text-anchor="middle">FwdAE</text>
+
+  <rect x="606" y="276" width="52" height="58" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="632" y="302" font-size="9.5" font-weight="700" fill="#5b21b6" text-anchor="middle">mux3</text>
+  <text x="632" y="316" font-size="8" fill="#4c1d95" text-anchor="middle">FwdBE</text>
+
+  <rect x="688" y="176" width="76" height="72" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="726" y="210" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">ALU</text>
+  <text x="726" y="227" font-size="8.5" fill="#475569" text-anchor="middle">ALUResultE</text>
+
+  <rect x="680" y="274" width="92" height="88" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="2.2"/>
+  <text x="726" y="299" font-size="11" font-weight="700" fill="#92400e" text-anchor="middle">mac_unit</text>
+  <text x="726" y="316" font-size="8.5" fill="#78350f" text-anchor="middle">ACC + SrcAE*SrcBE</text>
+  <text x="726" y="332" font-size="8.5" fill="#78350f" text-anchor="middle">AccE = SignImmE[6]</text>
+  <text x="726" y="348" font-size="8.5" fill="#78350f" text-anchor="middle">en = MACE</text>
+
+  <rect x="786" y="228" width="44" height="58" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <text x="808" y="253" font-size="9" font-weight="700" fill="#92400e" text-anchor="middle">exmux</text>
+  <text x="808" y="269" font-size="8" fill="#78350f" text-anchor="middle">MACE</text>
+
+  <line x1="586" y1="225" x2="604" y2="225" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="586" y1="305" x2="604" y2="305" stroke="#1e293b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="658" y1="215" x2="686" y2="215" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr-b)"/>
+  <line x1="658" y1="305" x2="678" y2="305" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr-b)"/>
+  <line x1="764" y1="212" x2="784" y2="242" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arr-b)"/>
+  <line x1="772" y1="316" x2="784" y2="270" stroke="#d97706" stroke-width="1.5" marker-end="url(#arr-o)"/>
+  <line x1="830" y1="257" x2="846" y2="257" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- MEM Stage -->
+  <rect x="905" y="220" width="132" height="98" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="971" y="252" font-size="11.5" font-weight="700" fill="#92400e" text-anchor="middle">Data Memory</text>
+  <text x="971" y="270" font-size="9" fill="#78350f" text-anchor="middle">(dmem, 64 x 32b)</text>
+  <text x="971" y="287" font-size="8.5" fill="#78350f" text-anchor="middle">MEMFILE = conv_data</text>
+  <line x1="876" y1="257" x2="903" y2="257" stroke="#1e293b" stroke-width="1.7" marker-end="url(#arr)"/>
+  <line x1="1037" y1="268" x2="1066" y2="268" stroke="#1e293b" stroke-width="1.7" marker-end="url(#arr)"/>
+
+  <!-- WB Stage -->
+  <rect x="1132" y="246" width="66" height="68" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="1165" y="277" font-size="10" font-weight="700" fill="#1e3a8a" text-anchor="middle">resmux</text>
+  <text x="1165" y="294" font-size="8.5" fill="#475569" text-anchor="middle">MemtoRegW</text>
+  <line x1="1096" y1="268" x2="1130" y2="268" stroke="#1e293b" stroke-width="1.7" marker-end="url(#arr)"/>
+
+  <!-- ResultW feedback loop -->
+  <polyline points="1198,280 1235,280 1235,546 340,546 340,328" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr-b)"/>
+  <text x="735" y="538" font-size="9.5" font-weight="700" fill="#1e40af" text-anchor="middle">ResultW[31:0] (Writeback to RegFile &amp; mux3 01)</text>
+  <polyline points="622,546 622,336" fill="none" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arr-b)"/>
+
+  <!-- ALUOutM feedback loop -->
+  <polyline points="890,257 890,512 473,512 473,300" fill="none" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#arr-p)"/>
+  <text x="720" y="505" font-size="9.5" font-weight="700" fill="#5b21b6" text-anchor="middle">ALUOutM[31:0] (Forwarding to ID &amp; mux3 10)</text>
+  <polyline points="640,512 640,336" fill="none" stroke="#7c3aed" stroke-width="1.4" marker-end="url(#arr-p)"/>
+
+  <!-- HAZARD UNIT BAR AT BOTTOM -->
+  <rect x="65" y="618" width="1155" height="118" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.2"/>
+  <text x="642" y="646" font-size="14" font-weight="700" fill="#4c1d95" text-anchor="middle">HAZARD UNIT (Combinational — hazard_unit.v)</text>
+  <text x="642" y="667" font-size="10.5" fill="#5b21b6" text-anchor="middle">Inputs: RsD, RtD, RsE, RtE, WriteRegE/M/W, RegWriteE/M/W, MemtoRegE/M, BranchD</text>
+  <text x="642" y="688" font-size="10.5" font-weight="700" fill="#4c1d95" text-anchor="middle">Outputs: ForwardAE[1:0], ForwardBE[1:0], ForwardAD, ForwardBD, StallF, StallD, FlushE</text>
+  <text x="642" y="712" font-size="9.8" fill="#6d28d9" text-anchor="middle">Zero changes required for mac: exmux merges MACResultE into ALUOutE before EX/MEM, and FlushE clears MACE in ID/EX</text>
+
+  <!-- Hazard Unit arrows up -->
+  <line x1="123" y1="618" x2="123" y2="286" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arr-r)"/>
+  <text x="136" y="608" font-size="9" font-weight="700" fill="#dc2626">StallF</text>
+  <line x1="252" y1="618" x2="252" y2="588" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arr-r)"/>
+  <text x="266" y="608" font-size="9" font-weight="700" fill="#dc2626">StallD</text>
+  <line x1="473" y1="618" x2="473" y2="588" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#arr-p)"/>
+  <text x="488" y="608" font-size="9" font-weight="700" fill="#5b21b6">FwdAD/BD</text>
+  <line x1="572" y1="618" x2="572" y2="588" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arr-r)"/>
+  <text x="586" y="608" font-size="9" font-weight="700" fill="#dc2626">FlushE</text>
+  <line x1="650" y1="618" x2="650" y2="588" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#arr-p)"/>
+  <text x="688" y="608" font-size="9" font-weight="700" fill="#5b21b6">FwdAE/BE[1:0]</text>
+</svg>

@@ -40,6 +40,16 @@ module tb_mips;
     reg valid_w = 1'b0;
     reg done_counting = 1'b0;
 
+    // Scalar probe wires so Vivado VCD logs data memory words cleanly
+    wire [31:0] dbg_mem1 = dut.dmem.RAM[1];
+    wire [31:0] dbg_mem2 = dut.dmem.RAM[2];
+    wire [31:0] dbg_mem3 = dut.dmem.RAM[3];
+    wire [31:0] dbg_y0   = dut.dmem.RAM[16];
+    wire [31:0] dbg_y1   = dut.dmem.RAM[17];
+    wire [31:0] dbg_y2   = dut.dmem.RAM[18];
+    wire [31:0] dbg_y3   = dut.dmem.RAM[19];
+    wire [31:0] dbg_y4   = dut.dmem.RAM[20];
+
     mips #(
         .IMEM_FILE({DIR, PROG, ".hex"}),
         .DMEM_FILE(DMEM_PATH)
