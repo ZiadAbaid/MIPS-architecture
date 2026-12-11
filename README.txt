@@ -21,7 +21,7 @@ Academic Institution:
 1. REPOSITORY STRUCTURE & DIRECTORY OVERVIEW
 ================================================================================
 
-├── src/                         RTL Verilog source files (20 modules total)
+├── src/                         RTL Verilog source files (21 modules total)
 │   ├── adder.v                  32-bit combinational adder (PC+4, branch target)
 │   ├── alu.v                    32-bit ALU (9 operations)
 │   ├── alu_dec.v                ALU decoder (4-bit ALUControl)
