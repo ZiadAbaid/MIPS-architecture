@@ -5,7 +5,8 @@
 `default_nettype none 
 
 module mips #(
-    parameter IMEM_FILE = "program1.hex"  
+    parameter IMEM_FILE = "program1.hex",
+    parameter DMEM_FILE = ""
 ) (
     input  wire clk,
     input  wire reset
@@ -14,7 +15,7 @@ module mips #(
     wire [5:0] OpD, FunctD;
     wire RegWriteD, MemtoRegD, MemWriteD, BranchD;
     wire [3:0] ALUControlD;
-    wire ALUSrcD, RegDstD, JumpD, ZeroExtD;
+    wire ALUSrcD, RegDstD, JumpD, ZeroExtD, MACD;
     wire [31:0] PCF, InstrF, ALUOutM, WriteDataM, ReadDataM;
     wire MemWriteM;
 
@@ -23,7 +24,7 @@ module mips #(
         .RD(InstrF)
     );
     
-    dmem dmem (
+    dmem #(.MEMFILE(DMEM_FILE)) dmem (
         .clk(clk),
         .WE(MemWriteM),
         .A(ALUOutM),
@@ -42,7 +43,8 @@ module mips #(
         .ALUSrcD(ALUSrcD),
         .RegDstD(RegDstD),
         .JumpD(JumpD),
-        .ZeroExtD(ZeroExtD)
+        .ZeroExtD(ZeroExtD),
+        .MACD(MACD)
     );
    
     datapath dp (
@@ -57,6 +59,7 @@ module mips #(
         .RegDstD(RegDstD),
         .JumpD(JumpD),
         .ZeroExtD(ZeroExtD),
+        .MACD(MACD),
         .OpD(OpD),
         .FunctD(FunctD),
         .PCF(PCF),

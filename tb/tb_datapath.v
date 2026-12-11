@@ -15,6 +15,7 @@ reg ALUSrcD = 1'b1;
 reg RegDstD=1'b0;
 reg JumpD = 1'b0;
 reg ZeroExtD=1'b0;
+reg MACD = 1'b0;
 reg [31:0] InstrF = 32'h20080005;
 reg[31:0] ReadDataM=32'd0;
 
@@ -29,7 +30,7 @@ integer errors = 0;
 
 datapath dut (
     .clk(clk) , .reset(reset),.RegWriteD(RegWriteD) , .MemtoRegD(MemtoRegD), .MemWriteD(MemWriteD),
-    .BranchD(BranchD) , .ALUControlD(ALUControlD),.ALUSrcD(ALUSrcD) , .RegDstD(RegDstD), .JumpD(JumpD) , .ZeroExtD(ZeroExtD),
+    .BranchD(BranchD) , .ALUControlD(ALUControlD),.ALUSrcD(ALUSrcD) , .RegDstD(RegDstD), .JumpD(JumpD) , .ZeroExtD(ZeroExtD), .MACD(MACD),
     .OpD(OpD),.FunctD(FunctD) , .PCF(PCF), .InstrF(InstrF) ,
     .ALUOutM(ALUOutM) , .WriteDataM(WriteDataM),.MemWriteM(MemWriteM) , .ReadDataM(ReadDataM)
 ) ;

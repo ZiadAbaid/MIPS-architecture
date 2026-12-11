@@ -2,7 +2,7 @@
 //          The branch is decided in ID (EqualD, PCSrcD), forwarding muxes feed EX and the ID comparator,
 //          and hazard_unit stalls IF/ID and flushes EX for load-use and branch hazards.
 // Inputs:  clk, reset, RegWriteD, MemtoRegD, MemWriteD, BranchD, ALUControlD[3:0], ALUSrcD, RegDstD,
-//          JumpD, ZeroExtD, InstrF[31:0], ReadDataM[31:0]
+//          JumpD, ZeroExtD, MACD, InstrF[31:0], ReadDataM[31:0]
 // Outputs: OpD[5:0], FunctD[5:0], PCF[31:0], ALUOutM[31:0], WriteDataM[31:0], MemWriteM
 `timescale 1ns/1ps
 `default_nettype none
@@ -19,6 +19,7 @@ module datapath(
     input wire RegDstD ,
     input wire JumpD,
     input wire ZeroExtD,
+    input wire MACD,
     output wire [5:0] OpD,
     output wire[5:0] FunctD,
     output wire[31:0] PCF,
@@ -42,9 +43,9 @@ wire EqualD, PCSrcD, StallD, FlushD, ForwardAD, ForwardBD;
 // ---------------- EX
 wire[31:0] RD1E, RD2E, SignImmE;
 wire [4:0] RsE, RtE, RdE;
-wire RegWriteE, MemtoRegE, MemWriteE, ALUSrcE, RegDstE;
+wire RegWriteE, MemtoRegE, MemWriteE, ALUSrcE, RegDstE, MACE;
 wire[3:0] ALUControlE;
-wire [31:0] SrcAE, SrcBE, WriteDataE, ALUOutE;
+wire [31:0] SrcAE, SrcBE, WriteDataE, ALUResultE, MACResultE, ALUOutE;
 wire[4:0] WriteRegE;
 wire [1:0] ForwardAE, ForwardBE;
 wire FlushE;
@@ -125,10 +126,10 @@ id_ex idex(
     .clk(clk) , .reset(reset), .FlushE(FlushE),
     .RD1D(RD1D), .RD2D(RD2D) , .SignImmD(SignImmD),
     .RsD(RsD), .RtD(RtD) , .RdD(RdD), .RegWriteD(RegWriteD),.MemtoRegD(MemtoRegD), .MemWriteD(MemWriteD) ,
-    .ALUControlD(ALUControlD) , .ALUSrcD(ALUSrcD), .RegDstD(RegDstD),
+    .ALUControlD(ALUControlD) , .ALUSrcD(ALUSrcD), .RegDstD(RegDstD), .MACD(MACD),
     .RD1E(RD1E) , .RD2E(RD2E), .SignImmE(SignImmE), .RsE(RsE), .RtE(RtE), .RdE(RdE),
     .RegWriteE(RegWriteE) , .MemtoRegE(MemtoRegE), .MemWriteE(MemWriteE) ,
-    .ALUControlE(ALUControlE), .ALUSrcE(ALUSrcE) , .RegDstE(RegDstE)
+    .ALUControlE(ALUControlE), .ALUSrcE(ALUSrcE) , .RegDstE(RegDstE), .MACE(MACE)
 );
 
 // ================================================================ EX
@@ -153,7 +154,17 @@ mux2 #(.WIDTH(5)) wrmux (
 // M2: Zero is no longer used, the branch is decided in ID
 alu alu (
     .SrcA(SrcAE) , .SrcB(SrcBE) , .ALUControl(ALUControlE),
-    .shamt(SignImmE[10:6]) , .ALUOut(ALUOutE),.Zero()
+    .shamt(SignImmE[10:6]) , .ALUOut(ALUResultE),.Zero()
+);
+
+// M2 Part B: MAC unit runs in parallel with ALU; exmux picks MACResultE when MACE = 1
+mac_unit mac (
+    .clk(clk), .reset(reset), .MACE(MACE), .AccE(SignImmE[6]),
+    .SrcAE(SrcAE), .SrcBE(SrcBE), .MACResult(MACResultE)
+);
+
+mux2 exmux (
+    .d0(ALUResultE), .d1(MACResultE), .s(MACE), .y(ALUOutE)
 );
 
 ex_mem exmem(

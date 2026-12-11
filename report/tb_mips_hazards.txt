@@ -1,0 +1,53 @@
+﻿
+****** xsim v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Sat Dec 12 00:13:56 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/sim_mips_hazards/xsim_script.tcl
+# xsim {sim_mips_hazards} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+=== Final Register Values (hazards) ===
+$v0 (r2)  = 52 (0x00000034)
+$v1 (r3)  = 52 (0x00000034)
+$a0 (r4)  = 15 (0x0000000f)
+$a1 (r5)  = 27 (0x0000001b)
+$a2 (r6)  = 5 (0x00000005)
+$a3 (r7)  = 42 (0x0000002a)
+$t0 (r8)  = 10 (0x0000000a)
+$t1 (r9)  = 3 (0x00000003)
+$t2 (r10) = 13 (0x0000000d)
+$t3 (r11) = 10 (0x0000000a)
+$t4 (r12) = 5 (0x00000005)
+$t5 (r13) = 15 (0x0000000f)
+$t6 (r14) = 7 (0x00000007)
+$t7 (r15) = 2 (0x00000002)
+$s0 (r16) = 17 (0x00000011)
+$s1 (r17) = 17 (0x00000011)
+$s2 (r18) = 20 (0x00000014)
+$s3 (r19) = 9 (0x00000009)
+$s4 (r20) = 6 (0x00000006)
+$s5 (r21) = 10 (0x0000000a)
+$s6 (r22) = 4 (0x00000004)
+$s7 (r23) = 6 (0x00000006)
+$t8 (r24) = 5 (0x00000005)
+$t9 (r25) = 17 (0x00000011)
+MAC ACC   = 52 (0x00000034)
+=== Performance Counters (hazards) ===
+Executed Instructions = 38
+Total Clock Cycles    = 50
+Stall Bubbles         = 6
+Flush Bubbles         = 2
+CPI                   = 1.3158
+=== Final Data Memory Values (hazards) ===
+Mem[4]  (word 1) = 17 (0x00000011)
+Mem[8]  (word 2) = 5 (0x00000005)
+Mem[12] (word 3) = 52 (0x00000034)
+PASS tb_mips hazards
+$finish called at time : 526 ns : File "c:/Users/monae/OneDrive/Desktop/MIPS-architecture-main/MIPS-architecture-main/tb/tb_mips.v" Line 292
+exit
+INFO: [Common 17-206] Exiting xsim at Sat Dec 12 00:13:58 2026...

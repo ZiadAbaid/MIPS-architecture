@@ -1,5 +1,5 @@
 // tb_id_ex: Self-checking testbench for ID/EX pipeline register.
-// Milestone 2: RsD/RsE added, BranchD/E and PCPlus4D/E removed, FlushE (synchronous clear) checked.
+// Milestone 2: RsD/RsE and MACD/MACE added, BranchD/E and PCPlus4D/E removed, FlushE (synchronous clear) checked.
 `timescale 1ns/1ps 
 `default_nettype none
 
@@ -19,6 +19,7 @@ module tb_id_ex;
     reg [3:0] ALUControlD = 4'h0;
     reg ALUSrcD = 1'b0;
     reg RegDstD = 1'b0;
+    reg MACD = 1'b0;
 
     wire RegWriteE;
     wire MemtoRegE;
@@ -32,6 +33,7 @@ module tb_id_ex;
     wire [3:0] ALUControlE;
     wire ALUSrcE;
     wire RegDstE;
+    wire MACE;
 
     integer errors = 0;
     reg sim_done = 1'b0;
@@ -52,6 +54,7 @@ module tb_id_ex;
         .ALUControlD(ALUControlD),
         .ALUSrcD(ALUSrcD),
         .RegDstD(RegDstD),
+        .MACD(MACD),
         .RegWriteE(RegWriteE),
         .MemtoRegE(MemtoRegE),
         .MemWriteE(MemWriteE),
@@ -63,7 +66,8 @@ module tb_id_ex;
         .RdE(RdE),
         .ALUControlE(ALUControlE),
         .ALUSrcE(ALUSrcE),
-        .RegDstE(RegDstE)
+        .RegDstE(RegDstE),
+        .MACE(MACE)
     );
 
     always begin
@@ -79,7 +83,7 @@ module tb_id_ex;
             if (RegWriteE !== 1'b0 || MemtoRegE !== 1'b0 || MemWriteE !== 1'b0 ||
                 RD1E !== 32'd0 || RD2E !== 32'd0 || SignImmE !== 32'd0 ||
                 RsE!== 5'd0 || RtE !== 5'd0 || RdE !== 5'd0 ||
-                ALUControlE !== 4'd0 || ALUSrcE !== 1'b0 || RegDstE !== 1'b0) begin
+                ALUControlE !== 4'd0 || ALUSrcE !== 1'b0 || RegDstE !== 1'b0 || MACE !== 1'b0) begin
                 $display("FAIL: Outputs not cleared (%s)", tag);
                 errors = errors + 1;
             end
@@ -143,20 +147,28 @@ module tb_id_ex;
         end
 
         // RegDst only
-        RegWriteD = 1'b0; MemtoRegD = 1'b0; MemWriteD = 1'b0; ALUSrcD = 1'b0; RegDstD = 1'b1;
+        RegWriteD = 1'b0; MemtoRegD = 1'b0; MemWriteD = 1'b0; ALUSrcD = 1'b0; RegDstD = 1'b1; MACD = 1'b0;
         @(posedge clk); #1;
-        if (RegWriteE !== 1'b0 || MemtoRegE !== 1'b0 || MemWriteE !== 1'b0 || ALUSrcE !== 1'b0 || RegDstE !== 1'b1) begin
+        if (RegWriteE !== 1'b0 || MemtoRegE !== 1'b0 || MemWriteE !== 1'b0 || ALUSrcE !== 1'b0 || RegDstE !== 1'b1 || MACE !== 1'b0) begin
             $display("FAIL: RegDst isolated test failed");
             errors = errors + 1;
         end
 
-        // 4. M2: FlushE with every input non-zero -> all 12 outputs cleared at the edge (bubble)
-        RegWriteD =1'b1; MemtoRegD= 1'b1; MemWriteD = 1'b1; ALUSrcD=1'b1; RegDstD =1'b1;
+        // MACD only
+        RegWriteD = 1'b0; MemtoRegD = 1'b0; MemWriteD = 1'b0; ALUSrcD = 1'b0; RegDstD = 1'b0; MACD = 1'b1;
+        @(posedge clk); #1;
+        if (RegWriteE !== 1'b0 || MemtoRegE !== 1'b0 || MemWriteE !== 1'b0 || ALUSrcE !== 1'b0 || RegDstE !== 1'b0 || MACE !== 1'b1) begin
+            $display("FAIL: MACD isolated test failed");
+            errors = errors + 1;
+        end
+
+        // 4. M2: FlushE with every input non-zero -> all 13 outputs cleared at the edge (bubble)
+        RegWriteD =1'b1; MemtoRegD= 1'b1; MemWriteD = 1'b1; ALUSrcD=1'b1; RegDstD =1'b1; MACD = 1'b1;
         RD1D= 32'hAAAAAAAA; RD2D =32'hBBBBBBBB; SignImmD = 32'hCCCCCCCC;
         RsD =5'd21; RtD= 5'd22; RdD = 5'd23; ALUControlD=4'b0110;
         FlushE = 1'b1;
         #1;
-        if (RegDstE!== 1'b1) begin
+        if (MACE !== 1'b1) begin
             $display("FAIL: FlushE acted before the edge (must be synchronous)");
             errors = errors + 1;
         end
@@ -166,7 +178,7 @@ module tb_id_ex;
         // 5. M2: FlushE back to 0 -> the same inputs load
         FlushE= 1'b0;
         @(posedge clk); #1;
-        if (RegWriteE !== 1'b1 || MemtoRegE !== 1'b1 || MemWriteE !== 1'b1 || ALUSrcE !== 1'b1 || RegDstE !== 1'b1 ||
+        if (RegWriteE !== 1'b1 || MemtoRegE !== 1'b1 || MemWriteE !== 1'b1 || ALUSrcE !== 1'b1 || RegDstE !== 1'b1 || MACE !== 1'b1 ||
             RD1E!==32'hAAAAAAAA || RD2E !== 32'hBBBBBBBB || SignImmE!== 32'hCCCCCCCC ||
             RsE !== 5'd21 || RtE!==5'd22 || RdE !== 5'd23 || ALUControlE !== 4'b0110) begin
             $display("FAIL: Load after FlushE failed");
